@@ -1,0 +1,28 @@
+const express = require('express');
+const { connectDB } = require('../config/database');
+const { config } = require("../config/index");
+const productRoutes = require('./routes/productRoutes');
+const orderRoutes = require('./routes/orderRoutes');
+const signupRoutes = require('./routes/sigupRoutes');
+const signinRoutes  = require('./routes/siginRoutes');
+const profileRoutes = require('./routes/profileRoutes');
+const paymentRoutes = require('./routes/paymentRoutes');
+const cors = require('cors');
+const webhookRoutes = require('./routes/webhookRoutes');
+
+const app = express();
+app.use('/api/webhooks', webhookRoutes);
+app.use(express.json());
+app.use(cors());
+connectDB();
+
+app.use(productRoutes);
+app.use(orderRoutes);
+app.use(signupRoutes);
+app.use(signinRoutes);
+app.use(profileRoutes);
+app.use(paymentRoutes);
+
+app.listen(config.port, () => {
+    console.log(`Server running successfully ${config.port}`);
+})
