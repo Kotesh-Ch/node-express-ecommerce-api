@@ -16,6 +16,13 @@ app.use(express.json());
 app.use(cors());
 connectDB();
 
+app.get('/', (req, res) => {
+  res.status(200).json({
+    message: 'E-commerce Backend is Running Successfully!',
+    status: 'success'
+  });
+});
+
 app.use(productRoutes);
 app.use(orderRoutes);
 app.use(signupRoutes);
