@@ -82,15 +82,19 @@ const placeOrder = async (req, res) => {
 
 const getOrders = async (req, res) => {
     try {
-        const orders = await Order.find().populate('user', "_id username");
+        const orders = await Order.find({
+            user: req.user._id
+        }).populate('user', "_id username");
+
         res.status(200).json(orders);
+
     } catch(error) {
         res.status(500).json({
             message: "Failed to get orders",
-            error : error.message
+            error: error.message
         });
     }
-}
+};
 
 /*
 const placeOrderTransaction = async (req, res) => {
