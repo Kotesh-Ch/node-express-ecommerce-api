@@ -39,7 +39,7 @@ const signinController = async (req, res) => {
         //     return res.status(401).json({message: "Password incorrect please try again"});
         // }
 
-        const isMatch = bcrypt.compare(password, user.password);
+        const isMatch = await bcrypt.compare(password, user.password);
         if(!isMatch) {
             return res.status(401).json({message: "Password incorrect please try again"});
         }
