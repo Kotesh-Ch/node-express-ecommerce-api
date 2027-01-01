@@ -12,8 +12,13 @@ const webhookRoutes = require('./routes/webhookRoutes');
 
 const app = express();
 
+const allowedOrigins = [
+  'http://127.0.0.1:5500',
+  'https://node-express-ecommerce-api.netlify.app'
+];
+
 app.use(cors({
-  origin: 'http://127.0.0.1:5500'
+  origin: allowedOrigins
 }));
 
 app.use('/api/webhooks', webhookRoutes);
